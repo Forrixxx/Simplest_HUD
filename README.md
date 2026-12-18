@@ -13,9 +13,13 @@ Here is a mod showcase video on my YouTube channel: www.youtube.com/embed/WUAB1b
 03.11.26 Update:
 
 – You can now customize the font and text color for each individual block: health, armor, ammo, and power-ups.
+
 – You can now choose to display icons as sprites instead of symbols for health, armor, and ammo.
+
 – You can now customize icon size and placement.
+
 – Added an option in the main menu to reset all settings to default.
+
 – Added an option in the main menu to adjust the HUD scale.
 
 Special thanks to Xtyfe — I partially borrowed some logic and code snippets from his mod.
