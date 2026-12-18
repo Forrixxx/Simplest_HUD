@@ -25,3 +25,9 @@ Here is a mod showcase video on my YouTube channel: www.youtube.com/embed/WUAB1b
 Special thanks to Xtyfe — I partially borrowed some logic and code snippets from his mod.
 
 The HUD was tested on UZDoom 5.0.3, but it should also be supported on GZDoom 4.10+. Please note that it uses ZScript.
+
+MODDERS:
+
+Feel free to include Simplest HUD in your projects, as long as I am given credit for it. You must include all files in your mod.
+
+You don't need to ask for my permission to embed Omni Key into your projects! Happy modding!
