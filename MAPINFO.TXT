@@ -1,0 +1,8 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+GameInfo
+{
+    StatusBarClass = "SimplestStatusBar"
+}

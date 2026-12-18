@@ -1,0 +1,582 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+version "4.10"
+
+class SimplestStatusBar : BaseStatusBar
+{
+    override void Init()
+    {
+        Super.Init();
+    }
+		
+	override void DrawPowerups()
+    {
+		CVar showOrigCVar = CVar.GetCVar("hud_show_original_powerups", CPlayer);
+        bool showOriginal = showOrigCVar ? showOrigCVar.GetBool() : false;
+
+        if (showOriginal)
+        {
+            Super.DrawPowerups();
+        }
+    }
+	
+	HUDFont GetHUDFont(String cvarName)
+	{
+		CVar typeCVar = CVar.GetCVar(cvarName, CPlayer);
+		int fontSelection = typeCVar ? typeCVar.GetInt() : 4;
+		Font baseFont;
+		if (fontSelection == 1) 		baseFont = Font.FindFont("INDEXFONT");
+		else if (fontSelection == 2) 	baseFont = Font.FindFont("BIGFONT");
+		else if (fontSelection == 3) 	baseFont = Font.FindFont("SMALLFONT");
+		else if (fontSelection == 4) 	baseFont = Font.FindFont("ConsoleFont"); 
+		else if (fontSelection == 5) 	baseFont = Font.FindFont("INDEXFONT_DOOM"); 
+		else if (fontSelection == 6) 	baseFont = Font.FindFont("HUDFONT_DOOM"); 
+		else							baseFont = Font.FindFont("CONFONT"); 
+
+		if (baseFont == null) baseFont = smallfont;
+		return HUDFont.Create(baseFont, baseFont.GetCharWidth("0"), Mono_CellCenter, 1, 1);
+	}
+
+	int GetHUDColor(String cvarName)
+	{
+		CVar colorCVar = CVar.GetCVar(cvarName, CPlayer);
+		int colorSelection = colorCVar ? colorCVar.GetInt() : 0; 
+		if (colorSelection == 1)       	return Font.CR_RED;
+		else if (colorSelection == 2)  	return Font.CR_GREEN;
+		else if (colorSelection == 3)  	return Font.CR_GOLD;
+		else if (colorSelection == 4)  	return Font.CR_BLUE;
+		else if (colorSelection == 5)  	return Font.CR_ORANGE;
+		else if (colorSelection == 6)  	return Font.CR_WHITE;
+		else if (colorSelection == 7)  	return Font.CR_YELLOW;
+		else							return Font.CR_UNTRANSLATED; 
+	}
+	
+    void DrawIconInBox(TextureID tex, Vector2 pos, double boxSize, Vector2 userScale)
+    {
+        if (!tex.IsValid()) return;
+
+        Vector2 texSize = TexMan.GetScaledSize(tex);
+        double baseWidth = texSize.X;
+        double baseHeight = texSize.Y;
+        double fitFactor = 1.0;
+
+        if (baseWidth > boxSize || baseHeight > boxSize)
+        {
+            double factorX = boxSize / baseWidth;
+            double factorY = boxSize / baseHeight;
+            fitFactor = Min(factorX, factorY);
+        }
+
+        Vector2 finalScale = (fitFactor * userScale.X, fitFactor * userScale.Y);
+		DrawTexture(tex, pos, DI_ITEM_CENTER | DI_NOSHADOW, scale: finalScale);
+    }
+
+	
+    override void Draw(int state, double ticFrac)
+    {
+        Super.Draw(state, ticFrac);
+
+        if (state == HUD_StatusBar || state == HUD_Fullscreen)
+        {
+            if (!CPlayer || !CPlayer.mo) return;
+
+            //SetSize(0, 320, 200);
+			SetSize(0, 640, 400);
+			
+			double maxBoxSize = 12.0;
+
+			InventoryBarState diparms;
+			diparms = InventoryBarState.Create();	
+
+            CVar hudHealthX 	= CVar.GetCVar("hud_health_x", CPlayer);
+            CVar hudHealthY 	= CVar.GetCVar("hud_health_y", CPlayer);
+			CVar hudShowHealthIcon = CVar.GetCVar("hud_show_health_icon", CPlayer);
+			CVar hudIconStyle 	= CVar.GetCVar("hud_health_armor_icon_style", CPlayer);
+			CVar hudHealthDistanceX = CVar.GetCVar("hud_health_distance", CPlayer);
+			CVar hudHealthScale = CVar.GetCVar("hud_health_icon_scale", CPlayer);
+			            
+            CVar hudArmorX  	= CVar.GetCVar("hud_armor_x", CPlayer);
+            CVar hudArmorY  	= CVar.GetCVar("hud_armor_y", CPlayer);
+			CVar hudShowArmorIcon = CVar.GetCVar("hud_show_armor_icon", CPlayer);
+            CVar hudArmorDistanceX = CVar.GetCVar("hud_armor_distance", CPlayer);
+			CVar hudArmorScale 	= CVar.GetCVar("hud_armor_icon_scale", CPlayer);
+            
+            CVar hudAmmo1X  	= CVar.GetCVar("hud_ammo1_x", CPlayer);
+            CVar hudAmmo1Y  	= CVar.GetCVar("hud_ammo1_y", CPlayer);
+			CVar hudShowAmmoIcon = CVar.GetCVar("hud_show_ammo_icon", CPlayer);
+			CVar hudAmmoStyle 	= CVar.GetCVar("hud_ammo_icon_style", CPlayer);
+            CVar hudAmmoDistanceIconX = CVar.GetCVar("hud_ammo_distance_icon", CPlayer);
+			CVar hudAmmoScale 	= CVar.GetCVar("hud_ammo_icon_scale", CPlayer);
+			
+			CVar hudAmmoDist 	= CVar.GetCVar("hud_ammo_distance", CPlayer);
+			CVar hudAmmoSwap 	= CVar.GetCVar("hud_ammo_swap", CPlayer);
+			CVar hudHideAmmo2 	= CVar.GetCVar("hud_hide_ammo2_on_swap", CPlayer);
+			
+			CVar hudShowGrenades = CVar.GetCVar("hud_show_grenades", CPlayer);
+			CVar hudGrenadesX    = CVar.GetCVar("hud_grenades_x", CPlayer);
+			CVar hudGrenadesY    = CVar.GetCVar("hud_grenades_y", CPlayer);
+			
+			CVar hudShowKeys 	= CVar.GetCVar("hud_show_keys", CPlayer);
+            CVar hudKeysX    	= CVar.GetCVar("hud_keys_x", CPlayer);
+            CVar hudKeysY   	= CVar.GetCVar("hud_keys_y", CPlayer);
+            CVar hudKeysDX   	= CVar.GetCVar("hud_keys_dx", CPlayer);
+			CVar hudKeysDY  	= CVar.GetCVar("hud_keys_dy", CPlayer);
+			
+			CVar hudShowInvSlot = CVar.GetCVar("hud_show_inv_slot", CPlayer);
+			CVar hudInvSlotX 	= CVar.GetCVar("hud_inv_slot_x", CPlayer);
+            CVar hudInvSlotY 	= CVar.GetCVar("hud_inv_slot_y", CPlayer);
+			
+			CVar hudInvTextX 	= CVar.GetCVar("hud_inv_text_x", CPlayer);
+            CVar hudInvTextY 	= CVar.GetCVar("hud_inv_text_y", CPlayer);
+			
+            CVar hudInvBarX    	= CVar.GetCVar("hud_inv_bar_x", CPlayer);
+            CVar hudInvBarY    	= CVar.GetCVar("hud_inv_bar_y", CPlayer);
+			
+			CVar hudShowMugshot = CVar.GetCVar("hud_show_mugshot", CPlayer);
+            CVar hudMugshotX    = CVar.GetCVar("hud_mugshot_x", CPlayer);
+            CVar hudMugshotY    = CVar.GetCVar("hud_mugshot_y", CPlayer);
+			
+			CVar hudShowAir     = CVar.GetCVar("hud_show_air", CPlayer);
+			CVar hudAirX        = CVar.GetCVar("hud_air_x", CPlayer);
+            CVar hudAirY        = CVar.GetCVar("hud_air_y", CPlayer);
+
+            // 1. HEALTH
+			
+            int healthX = (hudHealthX != null) ? hudHealthX.GetInt() : 32; 
+            int healthY = (hudHealthY != null) ? hudHealthY.GetInt() : 180;
+            String healthStr = String.Format("%d", CPlayer.health);
+			
+            CVar hudHealthIconStyle = CVar.GetCVar("hud_health_icon_style", CPlayer);
+            bool showHealthIcon = (hudShowHealthIcon != null) ? hudShowHealthIcon.GetBool() : true;
+            int hIconStyle = hudHealthIconStyle ? hudHealthIconStyle.GetInt() : 1;
+			Vector2 healthScale = (hudHealthScale ? hudHealthScale.GetFloat() : 1.0, hudHealthScale ? hudHealthScale.GetFloat() : 1.0);
+			
+			DrawString(GetHUDFont("hud_health_font_type"), healthStr, (healthX, healthY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_health_font_color"));
+			
+			if (showHealthIcon)
+			{                
+				CVar hudHealthIconX = CVar.GetCVar("hud_health_icon_x", CPlayer);
+				CVar hudHealthIconY = CVar.GetCVar("hud_health_icon_y", CPlayer);
+				int hIconX = (hudHealthIconX != null) ? hudHealthIconX.GetInt() : 2;
+				int hIconY = (hudHealthIconY != null) ? hudHealthIconY.GetInt() : 180;
+
+				if (hIconStyle == 1)
+				{
+					TextureID healthIcon;
+					
+					if (TexMan.CheckForTexture("MEDIA0", TexMan.Type_Any).IsValid())        	healthIcon = TexMan.CheckForTexture("MEDIA0", TexMan.Type_Any); // Doom
+					else if (TexMan.CheckForTexture("PTN1B0", TexMan.Type_Any).IsValid())    	healthIcon = TexMan.CheckForTexture("PTN1B0", TexMan.Type_Any); // Heretic & Hexen
+					else if (TexMan.CheckForTexture("MDKTA0", TexMan.Type_Any).IsValid())    	healthIcon = TexMan.CheckForTexture("MDKTA0", TexMan.Type_Any); // Strife
+					else
+					{
+						healthIcon = TexMan.CheckForTexture("INVA0", TexMan.Type_Any);
+						if (!healthIcon.IsValid()) healthIcon = TexMan.CheckForTexture("ARTIHPHP", TexMan.Type_Any);
+					}
+
+					if (healthIcon.IsValid())
+					{
+						DrawIconInBox(healthIcon, (hIconX, hIconY), maxBoxSize, healthScale);
+					}
+				}
+				else
+				{
+					DrawString(GetHUDFont("hud_health_font_type"), "+", (hIconX, hIconY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_health_font_color"));
+				}
+			}
+
+            // 2. ARMOR
+			
+            let armor = CPlayer.mo.FindInventory("BasicArmor");
+            int armorAmount = armor ? armor.Amount : 0;
+			
+			int armorX = (hudArmorX != null) ? hudArmorX.GetInt() : 32;
+            int armorY = (hudArmorY != null) ? hudArmorY.GetInt() : 164; 
+			
+			CVar hudArmorIconStyle = CVar.GetCVar("hud_armor_style_icon", CPlayer);
+            CVar hudArmorScaleCVar = CVar.GetCVar("hud_armor_icon_scale", CPlayer);
+			bool showArmorIcon = (hudShowArmorIcon != null) ? hudShowArmorIcon.GetBool() : true;
+            int aIconStyle = hudArmorIconStyle ? hudArmorIconStyle.GetInt() : 1;
+			Vector2 armorScale = (hudArmorScaleCVar ? hudArmorScaleCVar.GetFloat() : 1.0, hudArmorScaleCVar ? hudArmorScaleCVar.GetFloat() : 1.0);
+            
+            if (armorAmount > 0)
+            {
+                String armorStr = String.Format("%d", armorAmount);
+				DrawString(GetHUDFont("hud_armor_font_type"), armorStr, (armorX, armorY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_armor_font_color"));
+				
+				if (showArmorIcon)
+				{
+					CVar hudArmorIconX = CVar.GetCVar("hud_armor_icon_x", CPlayer);
+					CVar hudArmorIconY = CVar.GetCVar("hud_armor_icon_y", CPlayer);
+					int aIconX = (hudArmorIconX != null) ? hudArmorIconX.GetInt() : 2;
+					int aIconY = (hudArmorIconY != null) ? hudArmorIconY.GetInt() : 164;
+
+					if (aIconStyle == 1) 
+					{
+						TextureID armorIcon;
+						let armItem = CPlayer.mo.FindInventory("BasicArmor");
+						
+						if (armItem && armItem.Icon.IsValid())
+						{
+							armorIcon = armItem.Icon;
+						}
+						else
+						{
+							armorIcon = TexMan.CheckForTexture("ARM1A0", TexMan.Type_Any); // Doom
+							if (!armorIcon.IsValid()) armorIcon = TexMan.CheckForTexture("SHD1A0", TexMan.Type_Any); // Heretic
+							if (!armorIcon.IsValid()) armorIcon = TexMan.CheckForTexture("ARMOA0", TexMan.Type_Any); // Hexen
+							if (!armorIcon.IsValid()) armorIcon = TexMan.CheckForTexture("I_ARM1", TexMan.Type_Any); // Strife
+						}
+						
+						if (armorIcon.IsValid())
+						{
+							DrawIconInBox(armorIcon, (aIconX, aIconY), maxBoxSize, armorScale);
+						}
+					}
+					else
+					{
+						DrawString(GetHUDFont("hud_armor_font_type"), "#", (aIconX, aIconY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_armor_font_color"));
+					}
+				}
+            }
+			
+            // 3. KEYS
+            
+            bool showKeys = (hudShowKeys != null) ? hudShowKeys.GetBool() : true;
+
+            if (showKeys)
+            {
+                int kX 	= (hudKeysX != null) ? hudKeysX.GetInt() : -78;
+                int kY 	= (hudKeysY != null) ? hudKeysY.GetInt() : 180;
+                int kDX = (hudKeysDX != null) ? hudKeysDX.GetInt() : 12;
+				int kDY = (hudKeysDY != null) ? hudKeysDY.GetInt() : 0;
+
+                for (let item = CPlayer.mo.Inv; item != null; item = item.Inv)
+                {
+                    if (item is "Key")
+                    {
+                        TextureID keyIcon = item.Icon;
+                        
+                        if (keyIcon.IsValid())
+                        {
+                            DrawTexture(keyIcon, (kX, kY), DI_ITEM_CENTER_BOTTOM);
+                            
+                            kX += kDX;
+							kY += kDY;
+                        }
+                    }
+                }
+            }
+			
+            // 4. INVENTORY SLOT 
+			
+			bool showInvSlot = (hudShowInvSlot != null) ? hudShowInvSlot.GetBool() : true;
+
+			if (showInvSlot && !isInventoryBarVisible() && !Level.NoInventoryBar && CPlayer.mo.InvSel != null)
+			{
+				int invSlotX = (hudInvSlotX != null) ? hudInvSlotX.GetInt() : 25;
+                int invSlotY = (hudInvSlotY != null) ? hudInvSlotY.GetInt() : 0;
+				
+				DrawInventoryIcon(CPlayer.mo.InvSel, (invSlotX, invSlotY), DI_DIMDEPLETED|DI_ITEM_CENTER);
+				
+				if (CPlayer.mo.InvSel.Amount > 1)
+				{
+				int InvTextX = (hudInvTextX != null) ? hudInvTextX.GetInt() : 25;
+                int InvTextY = (hudInvTextY != null) ? hudInvTextY.GetInt() : 0;
+				
+					DrawString(GetHUDFont("hud_inv_font_type"), FormatNumber(CPlayer.mo.InvSel.Amount, 1, 5), (InvTextX, InvTextY), DI_TEXT_ALIGN_CENTER|DI_NOSHADOW, translation: GetHUDColor("hud_inv_font_color"));
+				}
+			}
+
+            // 5. AMMO 
+			
+            let readyWeapon = CPlayer.ReadyWeapon;
+            if (readyWeapon)
+            {
+                int ammo1X = (hudAmmo1X != null) ? hudAmmo1X.GetInt() : 160;
+                int ammo1Y = (hudAmmo1Y != null) ? hudAmmo1Y.GetInt() : 180;
+				
+				int ammoDistance 	= hudAmmoDist ? hudAmmoDist.GetInt() : 0;
+                int ammoSwap 		= hudAmmoSwap ? hudAmmoSwap.GetInt() : 0;
+                bool hideAmmo2 		= hudHideAmmo2 ? hudHideAmmo2.GetBool() : false;
+				
+				bool showAmmoIcon 	= (hudShowAmmoIcon != null) ? hudShowAmmoIcon.GetBool() : true;
+				int ammoIconStyle 	= hudAmmoStyle ? hudAmmoStyle.GetInt() : 1;
+				Vector2 ammoScale 	= (hudAmmoScale ? hudAmmoScale.GetFloat() : 1.0, hudAmmoScale ? hudAmmoScale.GetFloat() : 1.0);
+				
+				Inventory ammo1, ammo2;
+				[ammo1, ammo2] = GetCurrentAmmo();
+				Inventory iconAmmo = (ammo2 != null) ? ammo2 : ammo1;
+
+				if (ammo1 != null && ammo2 != null)
+				{
+					Inventory rightAmmo = (ammoSwap == 1) ? ammo1 : ammo2;
+					int rightAmmoShift = 0;
+					
+					if (rightAmmo != null)
+					{
+						int amount = rightAmmo.Amount;
+						if (amount < 10)          rightAmmoShift = -16; 
+						else if (amount < 100)    rightAmmoShift = -8; 
+					}
+					
+					if (ammoSwap == 1)
+                    {
+                            DrawString(GetHUDFont("hud_ammo_font_type"), FormatNumber(ammo2.Amount, 1, 4), (ammo1X + 20, ammo1Y), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+                            DrawString(GetHUDFont("hud_ammo_font_type"), "/", (ammo1X + 20 + 10 + ammoDistance, ammo1Y), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+                            DrawString(GetHUDFont("hud_ammo_font_type"), FormatNumber(ammo1.Amount, 1, 4), (ammo1X + 20 + 35 + (2 * ammoDistance) + rightAmmoShift, ammo1Y), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+                    }
+                    else
+                    { 
+                        if (hideAmmo2)
+                        {
+                            DrawString(GetHUDFont("hud_ammo_font_type"), FormatNumber(ammo1.Amount, 1, 4), (ammo1X + 20, ammo1Y), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+                        }
+                        else
+                        {				
+							DrawString(GetHUDFont("hud_ammo_font_type"), FormatNumber(ammo1.Amount, 1, 4), (ammo1X + 20, ammo1Y), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+							DrawString(GetHUDFont("hud_ammo_font_type"), "/", (ammo1X + 20 + 10 + ammoDistance, ammo1Y), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+							DrawString(GetHUDFont("hud_ammo_font_type"), FormatNumber(ammo2.Amount, 1, 4), (ammo1X + 20 + 35 + (2 * ammoDistance) + rightAmmoShift, ammo1Y), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+						}
+                    }
+				}
+				else if (ammo2 == null && ammo1 != null)
+				{
+					DrawString(GetHUDFont("hud_ammo_font_type"), FormatNumber(ammo1.Amount, 1, 4), (ammo1X + 20, ammo1Y), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+				}
+				
+				if (showAmmoIcon)
+				{
+					CVar hudAmmoIconX = CVar.GetCVar("hud_ammo_icon_x", CPlayer);
+					CVar hudAmmoIconY = CVar.GetCVar("hud_ammo_icon_y", CPlayer);
+					int amIconX = (hudAmmoIconX != null) ? hudAmmoIconX.GetInt() : 150;
+					int amIconY = (hudAmmoIconY != null) ? hudAmmoIconY.GetInt() : 180;
+
+					if (ammoIconStyle == 1 && iconAmmo != null)
+					{
+						TextureID ammoIcon = iconAmmo.Icon;
+						
+						if (!ammoIcon.IsValid() && ammo1 != null) ammoIcon = ammo1.Icon;
+						
+						if (ammoIcon.IsValid())
+						{
+							DrawIconInBox(ammoIcon, (amIconX, amIconY), maxBoxSize, ammoScale);
+						}
+					}
+					else if (ammoIconStyle == 0 && ammo1 != null && ammo2 != null)
+					{
+						int AmmoIconDistanceX = (hudAmmoDistanceIconX != null) ? hudAmmoDistanceIconX.GetInt() : 0;
+						DrawString(GetHUDFont("hud_ammo_font_type"), "!", (amIconX - 0, amIconY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+						DrawString(GetHUDFont("hud_ammo_font_type"), "!", (amIconX - 4, amIconY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+						DrawString(GetHUDFont("hud_ammo_font_type"), "!", (amIconX - 8, amIconY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+					}
+					else if (ammoIconStyle == 0 && ammo2 == null && ammo1 != null)
+					{
+						DrawString(GetHUDFont("hud_ammo_font_type"), "!", (amIconX - 0, amIconY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+						DrawString(GetHUDFont("hud_ammo_font_type"), "!", (amIconX - 4, amIconY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+						DrawString(GetHUDFont("hud_ammo_font_type"), "!", (amIconX - 8, amIconY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_ammo_font_color"));
+					}
+				}
+            }
+			
+			// 6. GRENADES
+			
+			bool showGrenades = (hudShowGrenades != null) ? hudShowGrenades.GetBool() : false;
+
+			if (showGrenades)
+			{
+				Inventory grenade = null;
+				
+				for (let item = CPlayer.mo.Inv; item != null; item = item.Inv)
+				{
+					Name clsName = item.GetClassName();
+					if (clsName == "Grenadepickup" || clsName == "Ammo_Frag")
+					{
+						grenade = item;
+						break; 
+					}
+				}
+
+				if (grenade != null)
+				{
+					int grenX = (hudGrenadesX != null) ? hudGrenadesX.GetInt() : 446;
+					int grenY = (hudGrenadesY != null) ? hudGrenadesY.GetInt() : 180;
+
+					String grenStr = String.Format("%d", grenade.Amount);
+					DrawString(GetHUDFont("hud_grenades_font_type"), grenStr, (grenX, grenY), DI_TEXT_ALIGN_RIGHT|DI_NOSHADOW, translation: GetHUDColor("hud_grenades_font_color"));
+				}
+			}
+
+			
+            // 7. INVENTORY BAR 
+	
+			if (isInventoryBarVisible())
+			{
+				int barX = (hudInvBarX != null) ? hudInvBarX.GetInt() : 150;
+                int barY = (hudInvBarY != null) ? hudInvBarY.GetInt() : 150;
+				
+				DrawInventoryBar(diparms, (barX, barY), 7, DI_SCREEN_CENTER_BOTTOM, HX_SHADOW);
+			}
+			
+            // 8. MUGSHOT
+			
+            bool showMugshot = (hudShowMugshot != null) ? hudShowMugshot.GetBool() : true;
+
+            if (showMugshot)
+            {
+                int mugshotX = (hudMugshotX != null) ? hudMugshotX.GetInt() : 160;
+                int mugshotY = (hudMugshotY != null) ? hudMugshotY.GetInt() : 100;
+
+                TextureID mugshotTex = GetMugShot(5); 
+                
+                if (mugshotTex.IsValid())
+                {
+                    DrawTexture(mugshotTex, (mugshotX, mugshotY), DI_ITEM_CENTER|DI_ITEM_OFFSETS);
+                }
+            }
+			
+            // 9. POWERUPS
+			
+			CVar hudShowPowerups = CVar.GetCVar("hud_show_powerups", CPlayer);
+			bool showPowerups = (hudShowPowerups != null) ? hudShowPowerups.GetBool() : true;
+
+			if (showPowerups)
+			{
+				CVar hudPowerupX  = CVar.GetCVar("hud_powerup_x", CPlayer);
+				CVar hudPowerupY  = CVar.GetCVar("hud_powerup_y", CPlayer);
+				CVar hudPowerupDX = CVar.GetCVar("hud_powerup_dx", CPlayer);
+				CVar hudPowerupDY = CVar.GetCVar("hud_powerup_dy", CPlayer);
+				
+				CVar hudpowerupDirX = CVar.GetCVar("hud_powerup_dir_x", CPlayer);
+				CVar hudpowerupDirY = CVar.GetCVar("hud_powerup_dir_y", CPlayer); 
+				CVar hudPowerupTextDY = CVar.GetCVar("hud_powerup_text_dy", CPlayer);
+				
+				CVar hudPowerupSizeCVar = CVar.GetCVar("hud_powerup_size", CPlayer);
+				double targetHeight = hudPowerupSizeCVar ? double(hudPowerupSizeCVar.GetInt()) : 16.0;
+
+				int startX = (hudPowerupX != null) ? hudPowerupX.GetInt() : 300;
+				int startY = (hudPowerupY != null) ? hudPowerupY.GetInt() : 20;
+				int shiftX = (hudPowerupDX != null) ? hudPowerupDX.GetInt() : -20;
+				int shiftY = (hudPowerupDY != null) ? hudPowerupDY.GetInt() : 0;
+				
+				int powerupDirX = (hudpowerupDirX != null) ? hudpowerupDirX.GetInt() : 0;
+				int powerupDirY = (hudPowerupDirY != null) ? hudPowerupDirY.GetInt() : 0;
+				int textOffsetY = (hudPowerupTextDY != null) ? hudPowerupTextDY.GetInt() : 2;
+
+				if (powerupDirX == 1)
+				{
+					shiftX = -shiftX;
+				}
+				
+				if (powerupDirY == 1)
+				{
+					shiftY = -shiftY;
+				}
+
+				int pX = startX;
+				int pY = startY;
+
+				for (let iitem = CPlayer.mo.Inv; iitem != null; iitem = iitem.Inv)
+				{
+					let item = Powerup(iitem);
+					
+					if (item != null && !(item is "PowerStrength") && item.EffectTics > 0 && item.EffectTics < 0x7FFFFFFF)
+					{
+						if (!item.IsBlinking())
+						{
+							TextureID icon = item.GetPowerupIcon();
+							
+							if (!icon.IsValid())
+							{
+								icon = item.Icon;
+								
+								if (!icon.IsValid())
+								{
+									String className = item.GetClassName();
+									String spriteName = "";
+
+									if (className == "PowerIronFeet")      spriteName = "SUIT"; 
+									if (className == "PowerInvisibility")  spriteName = "PINS"; 
+									if (className == "PowerInvulnerable")  spriteName = "PINV"; 
+									if (className == "PowerLightAmp")      spriteName = "PVIS";
+									if (className == "PowerFlight")        spriteName = "SOAR"; 
+									if (className == "PowerWeaponLevel2")  spriteName = "TOME";
+									if (className == "PowerSpeed")         spriteName = "SPED";
+									if (className == "PowerTorch")         spriteName = "TRCH";
+									
+									if (className == "PowerGhost" && gameinfo.GameType == GAME_Heretic)   spriteName = "SHDW";
+									else if (className == "PowerGhost" && gameinfo.GameType == GAME_Hexen) spriteName = "INVSA";
+									else if (className == "PowerShadow")   spriteName = "SHDW";
+
+									if (spriteName != "")
+									{
+										int frameNum = (Level.time / 4) % 4;
+										String frameLetter = String.Format("%c", 65 + frameNum); 
+										
+										TextureID checkIcon = TexMan.CheckForTexture(spriteName .. frameLetter .. "0", TexMan.Type_Any);
+										
+										if (checkIcon.IsValid()) icon = checkIcon;
+										else icon = TexMan.CheckForTexture(spriteName .. "A0", TexMan.Type_Any);
+									}
+								}
+							}
+
+							if (icon.IsValid())
+							{
+								int secondsLeft = int(Ceil(double(item.EffectTics) / GameTicRate));
+
+								Vector2 iconSize = TexMan.GetScaledSize(icon);
+
+								double finalScaleX = 1.0;
+								double finalScaleY = 1.0;
+
+								if (iconSize.Y > targetHeight )
+								{
+									double ratio = targetHeight  / iconSize.Y;
+									finalScaleX = ratio;
+									finalScaleY = ratio;
+								}
+
+								DrawTexture(icon, (pX, pY), DI_ITEM_CENTER_BOTTOM, scale: (finalScaleX, finalScaleY));
+
+								if (secondsLeft > 0)
+								{
+									String timeStr = String.Format("%d", secondsLeft);
+									DrawString(GetHUDFont("hud_powerup_font_type"), timeStr, (pX, pY + textOffsetY), DI_TEXT_ALIGN_CENTER|DI_NOSHADOW, translation: GetHUDColor("hud_powerup_font_color"));
+								}
+
+								pX += shiftX;
+								pY += shiftY;
+							}
+						}
+					}
+				}
+			}
+			
+            // 10. AIR SUPPLY
+			
+			bool showAir = (hudShowAir != null) ? hudShowAir.GetBool() : true;
+
+			if (showAir && CPlayer.mo.waterlevel == 3)
+			{
+				int airX = (hudAirX != null) ? hudAirX.GetInt() : 160;
+				int airY = (hudAirY != null) ? hudAirY.GetInt() : 140;
+
+				int airTicsLeft = CPlayer.air_finished - Level.maptime;
+				
+				int secondsLeft = int(Ceil(double(airTicsLeft) / GameTicRate));
+
+				if (secondsLeft >= 0)
+				{
+					DrawString(GetHUDFont("hud_air_font_type"), FormatNumber(secondsLeft, 1, 3), (airX, airY), DI_TEXT_ALIGN_CENTER|DI_NOSHADOW, translation: GetHUDColor("hud_air_font_color"));
+				}
+			}
+			
+        }
+    }
+}
+
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================

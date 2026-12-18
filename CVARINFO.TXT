@@ -1,0 +1,85 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+user int hud_health_font_type = 4;
+user int hud_health_font_color = 0;
+user int hud_health_x = -53;
+user int hud_health_y = 384;
+user bool hud_show_health_icon = true;
+user int hud_health_icon_style = 1;
+user int hud_health_icon_x = -92;
+user int hud_health_icon_y = 389;
+user float hud_health_icon_scale = 1.00;
+
+user int hud_armor_font_type = 4;
+user int hud_armor_font_color = 0;
+user int hud_armor_x = -53;
+user int hud_armor_y = 368;
+user bool hud_show_armor_icon = true;
+user int hud_armor_style_icon = 1;
+user int hud_armor_icon_x = -92;
+user int hud_armor_icon_y = 373;
+user float hud_armor_icon_scale = 1.00;
+
+user int hud_ammo_font_type = 4;
+user int hud_ammo_font_color = 0;
+user int hud_ammo1_x = 320;
+user int hud_ammo1_y = 384;
+user int hud_ammo_swap = 0;
+user int hud_ammo_distance = 0;
+user bool hud_hide_ammo2_on_swap = false;
+user bool hud_show_ammo_icon = true;
+user int hud_ammo_icon_style = 1;
+user int hud_ammo_icon_x = 304;
+user int hud_ammo_icon_y = 389;
+user float hud_ammo_icon_scale = 0.70;
+
+user bool hud_show_grenades = true;
+user int hud_grenades_font_type = 4;
+user int hud_grenades_font_color = 0;
+user int hud_grenades_x = 600;
+user int hud_grenades_y = 384;
+
+user bool hud_show_keys = true;
+user int hud_keys_x = -44;
+user int hud_keys_y = 392;
+user int hud_keys_dx = 9;
+user int hud_keys_dy = 0;
+
+user bool hud_show_inv_slot = true;
+user int hud_inv_font_type = 4;
+user int hud_inv_font_color = 0;
+user int hud_inv_slot_x = 727;
+user int hud_inv_slot_y = 381;
+user int hud_inv_text_x = 727;
+user int hud_inv_text_y = 359;
+user int hud_inv_bar_x = 637;
+user int hud_inv_bar_y = 396;
+
+user bool hud_show_mugshot = false;
+user int hud_mugshot_x = -88;
+user int hud_mugshot_y = 329;
+
+user bool hud_show_powerups = true;
+user bool hud_show_original_powerups = false;
+user int hud_powerup_font_type = 4;
+user int hud_powerup_font_color = 0;
+user int hud_powerup_x = 728;
+user int hud_powerup_y = 30;
+user int hud_powerup_size = 24;
+user int hud_powerup_dx = 30;
+user int hud_powerup_dy = 0;
+user int hud_powerup_dir_x = 1;
+user int hud_powerup_dir_y = 0;
+user int hud_powerup_text_dy = 3;
+
+user bool hud_show_air = true;
+user int hud_air_font_type = 4;
+user int hud_air_font_color = 0;
+user int hud_air_x = 320;
+user int hud_air_y = 6;
+
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================

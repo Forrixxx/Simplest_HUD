@@ -1,0 +1,219 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+OptionValue "SimplestHUDIconStyle"
+{
+    0, "Text"
+    1, "Sprite"
+}
+
+OptionValue "SimplestHUDAmmoIconStyle"
+{
+    0, "Text"
+    1, "Sprite"
+}
+
+OptionValue "SimplestHUDPowerupDirectionX"
+{
+    0, "Right"
+    1, "Left"
+}
+
+OptionValue "SimplestHUDPowerupDirectionY"
+{
+    0, "Down"
+    1, "Up"
+}
+
+OptionValue "SimplestHUDSwap"
+{
+    0, "Normal (Ammo2 / Ammo1)"
+    1, "Swapped (Ammo1 / Ammo2)"
+}
+
+OptionValue "SimplestHUDFonts"
+{
+    0, "CONFONT"
+    1, "INDEXFONT"
+    2, "BIGFONT"
+    3, "SMALLFONT"
+    4, "CONSOLEFONT"
+    5, "INDEXFONT_DOOM"
+    6, "HUDFONT_DOOM"
+}
+
+OptionValue "SimplestHUDColors"
+{
+    0, "TEXTCOLOR_NORMAL"
+    1, "Red"
+    2, "Green"
+    3, "Gold"
+    4, "Blue"
+    5, "Orange"
+    6, "White"
+    7, "Yellow"
+}
+
+OptionMenu "Simplest HUD"
+{
+    Title "Simplest HUD Settings"
+	
+	Submenu "Health & Armor Settings",      				"SimplestHUD_HealthArmor"
+    Submenu "Ammo & Grenades Settings",    			"SimplestHUD_AmmoGrenades"
+    Submenu "Keys Settings",               							"SimplestHUD_Keys"
+    Submenu "Inventory Settings",          						"SimplestHUD_Inventory"
+    Submenu "Mugshot, Powerups & Air Supply", 	"SimplestHUD_Misc"
+	StaticText ""
+	Command "Reset HUD Settings to Default", "resetcvar hud_health_font_type; resetcvar hud_health_font_color; resetcvar hud_health_x; resetcvar hud_health_y; resetcvar hud_show_health_icon; resetcvar hud_health_icon_style; resetcvar hud_health_icon_x; resetcvar hud_health_icon_y; resetcvar hud_health_icon_scale; resetcvar hud_armor_font_type; resetcvar hud_armor_font_color; resetcvar hud_armor_x; resetcvar hud_armor_y; resetcvar hud_show_armor_icon; resetcvar hud_armor_style_icon; resetcvar hud_armor_icon_x; resetcvar hud_armor_icon_y; resetcvar hud_armor_icon_scale; resetcvar hud_ammo_font_type; resetcvar hud_ammo_font_color; resetcvar hud_ammo1_x; resetcvar hud_ammo1_y; resetcvar hud_ammo_distance; resetcvar hud_ammo_swap; resetcvar hud_hide_ammo2_on_swap; resetcvar hud_show_ammo_icon; resetcvar hud_ammo_icon_style; resetcvar hud_ammo_icon_x; resetcvar hud_ammo_icon_y; resetcvar hud_ammo_icon_scale; resetcvar hud_show_grenades; resetcvar hud_grenades_font_type; resetcvar hud_grenades_font_color; resetcvar hud_grenades_x; resetcvar hud_grenades_y; resetcvar hud_show_keys; resetcvar hud_keys_x; resetcvar hud_keys_y; resetcvar hud_keys_dx; resetcvar hud_keys_dy; resetcvar hud_show_inv_slot; resetcvar hud_inv_font_type; resetcvar hud_inv_font_color; resetcvar hud_inv_slot_x; resetcvar hud_inv_slot_y; resetcvar hud_inv_text_x; resetcvar hud_inv_text_y; resetcvar hud_inv_bar_x; resetcvar hud_inv_bar_y; resetcvar hud_show_mugshot; resetcvar hud_mugshot_x; resetcvar hud_mugshot_y; resetcvar hud_show_powerups; resetcvar hud_show_original_powerups; resetcvar hud_powerup_font_type; resetcvar hud_powerup_font_color; resetcvar hud_powerup_x; resetcvar hud_powerup_y; resetcvar hud_powerup_size; resetcvar hud_powerup_dx; resetcvar hud_powerup_dy; resetcvar hud_powerup_dir_x; resetcvar hud_powerup_dir_y; resetcvar hud_powerup_text_dy; resetcvar hud_show_air; resetcvar hud_air_font_type; resetcvar hud_air_font_color; resetcvar hud_air_x; resetcvar hud_air_y"
+	StaticText ""
+	Slider "HUD Scale Factor (%): ", "hud_scalefactor", 0.0, 1.0, 0.1, 1
+	StaticText ""
+	StaticText "Important! The HUD Scale Factor defaults to 100% for proper HUD display."
+}
+
+OptionMenu "SimplestHUD_HealthArmor"
+{
+    Title "Health & Armor Settings"
+	
+    StaticText "Health Settings"
+	Option  "Health Font Style: ", "hud_health_font_type", "SimplestHUDFonts"
+    Option  "Health Font Color: ", "hud_health_font_color", "SimplestHUDColors"
+	
+    Slider  "Health Text X: ", "hud_health_x", -900, 900, 1, 0
+    Slider  "Health Text Y: ", "hud_health_y", -900, 900, 1, 0
+	
+	Option  "Show Health Icon? ", "hud_show_health_icon", "YesNo"
+	Option  "Health Icon Style: ", "hud_health_icon_style", "SimplestHUDIconStyle"
+	Slider  "Health Icon X: ", "hud_health_icon_x", -900, 900, 1, 0
+	Slider  "Health Icon Y: ", "hud_health_icon_y", -900, 900, 1, 0
+	Slider  "Health Icon Scale: ", "hud_health_icon_scale", 0.1, 3.0, 0.05, 2
+    
+    StaticText ""
+    StaticText "Armor Settings"
+	Option  "Armor Font Style: ", "hud_armor_font_type", "SimplestHUDFonts"
+    Option  "Armor Font Color: ", "hud_armor_font_color", "SimplestHUDColors"
+	
+    Slider  "Armor X: ",  "hud_armor_x",  -900, 900, 1, 0
+    Slider  "Armor Y: ",  "hud_armor_y",  -900, 900, 1, 0
+	
+	Option  "Show Armor Icon?", "hud_show_armor_icon", "YesNo"
+	Option  "Armor Icon Style: ", "hud_armor_style_icon", "SimplestHUDIconStyle"
+	Slider  "Armor Icon X: ", "hud_armor_icon_x", -900, 900, 1, 0
+	Slider  "Armor Icon Y: ", "hud_armor_icon_y", -900, 900, 1, 0
+	Slider  "Armor Icon Scale: ", "hud_armor_icon_scale", 0.1, 3.0, 0.05, 2
+}
+
+OptionMenu "SimplestHUD_AmmoGrenades"
+{
+	Title "Ammo & Grenades Settings"
+	
+    StaticText "Ammo Settings"
+	Option  "Ammo Font Style: ", "hud_ammo_font_type", "SimplestHUDFonts"
+    Option  "Ammo Font Color: ", "hud_ammo_font_color", "SimplestHUDColors"
+	
+    Slider  "Ammo X: ", "hud_ammo1_x", -900, 900, 1, 0
+    Slider  "Ammo Y: ", "hud_ammo1_y", -900, 900, 1, 0
+	Slider  "Ammo Distance (Only for Ammo2): ", "hud_ammo_distance", -50, 50, 1, 0
+	
+	Option  "Ammo Order: ", "hud_ammo_swap", "SimplestHUDSwap"
+	Option  "Hide Ammo2 (Reloads/Alt. Ammo)? ", "hud_hide_ammo2_on_swap", "YesNo"
+	
+	Option  "Show Ammo Icon? ", "hud_show_ammo_icon", "YesNo"
+	Option  "Ammo Icon Style: ", "hud_ammo_icon_style", "SimplestHUDAmmoIconStyle"
+	Slider  "Ammo Icon X: ", "hud_ammo_icon_x", -900, 900, 1, 0
+	Slider  "Ammo Icon Y: ", "hud_ammo_icon_y", -900, 900, 1, 0
+	Slider  "Ammo Icon Scale: ", "hud_ammo_icon_scale", 0.1, 3.0, 0.05, 2
+	
+	StaticText ""
+    StaticText "Grenade Settings"
+    Option  "Show Grenades?", "hud_show_grenades", "YesNo"
+	Option  "Grenades Font Style: ", "hud_grenades_font_type", "SimplestHUDFonts"
+    Option  "Grenades Font Color: ", "hud_grenades_font_color", "SimplestHUDColors"
+	
+    Slider  "Grenades X: ", "hud_grenades_x", -900, 900, 1, 0
+    Slider  "Grenades Y: ", "hud_grenades_y", -900, 900, 1, 0
+}
+
+OptionMenu "SimplestHUD_Keys"
+{	
+	Title "Keys Settings"
+
+    StaticText "Keys Settings"
+    Option  "Show Keys?", "hud_show_keys", "YesNo"
+    Slider  "Keys X: ", "hud_keys_x", -900, 900, 1, 0
+    Slider  "Keys Y: ", "hud_keys_y", -900, 900, 1, 0
+	
+    Slider  "Keys Shift X: ", "hud_keys_dx", -50, 50, 1, 0
+	Slider  "Keys Shift Y: ", "hud_keys_dy", -50, 50, 1, 0
+}
+
+OptionMenu "SimplestHUD_Inventory"
+{
+    Title "Inventory Settings"
+
+    StaticText "Inventory Slot Settings"
+	Option  "Show Inventory Slot?", "hud_show_inv_slot", "YesNo"
+	Option  "Inventory Font Style: ", "hud_inv_font_type", "SimplestHUDFonts"
+    Option  "Inventory Font Color: ", "hud_inv_font_color", "SimplestHUDColors"
+	
+    Slider  "Inv Slot X: ", "hud_inv_slot_x", -900, 900, 1, 0
+    Slider  "Inv Slot Y: ", "hud_inv_slot_y", -900, 900, 1, 0
+	
+	StaticText ""
+	StaticText "Inventory Slot Text"
+    Slider  "Inv Slot Text X: ", "hud_inv_text_x", -900, 900, 1, 0
+    Slider  "Inv Slot Text Y: ", "hud_inv_text_y", -900, 900, 1, 0
+
+	StaticText ""
+    StaticText "Inventory Bar"
+    Slider  "Inv Bar X: ", "hud_inv_bar_x", -900, 900, 1, 0
+    Slider  "Inv Bar Y: ", "hud_inv_bar_y", -900, 900, 1, 0
+}
+
+OptionMenu "SimplestHUD_Misc"
+{
+    Title "Mugshot, Powerups & Air Supply"	
+	
+    StaticText "Mugshot Settings"
+    Option  "Show Mugshot?", "hud_show_mugshot", "YesNo"
+    Slider  "Mugshot X: ", "hud_mugshot_x", -900, 900, 1, 0
+    Slider  "Mugshot Y: ", "hud_mugshot_y", -900, 900, 1, 0
+	
+	StaticText ""
+    StaticText "Powerup Settings"
+    Option  "Show New Powerups?", "hud_show_powerups", "YesNo"
+	Option  "Show Original Powerups?", "hud_show_original_powerups", "YesNo"
+	Option "Powerup Font Style: ", "hud_powerup_font_type", "SimplestHUDFonts"
+    Option "Powerup Font Color: ", "hud_powerup_font_color", "SimplestHUDColors"
+	
+    Slider  "Powerup Icon X: ", "hud_powerup_x", -900, 900, 1, 0
+    Slider  "Powerup Icon Y: ", "hud_powerup_y", -900, 900, 1, 0
+	Slider  "Powerup Scale: ", "hud_powerup_size", 8, 64, 2, 0
+	
+	Option "List Direction X: ", "hud_powerup_dir_x", "SimplestHUDPowerupDirectionX"
+	Option "List Direction Y: ", "hud_powerup_dir_y", "SimplestHUDPowerupDirectionY"
+	
+    Slider  "Powerup Icon Shift X: ", "hud_powerup_dx", -100, 100, 1, 0
+    Slider  "Powerup Icon Shift Y: ", "hud_powerup_dy", -100, 100, 1, 0
+	
+    Slider "Timer Text Y: ", "hud_powerup_text_dy", -50, 50, 1, 0
+	
+	StaticText ""
+    StaticText "Air Supply Settings"
+	Option  "Show Air Supply?", "hud_show_air", "YesNo"
+	Option  "Air Font Style: ", "hud_air_font_type", "SimplestHUDFonts"
+    Option  "Air Font Color: ", "hud_air_font_color", "SimplestHUDColors"
+	
+    Slider  "Air Supply X: ", "hud_air_x", -900, 900, 1, 0
+    Slider  "Air Supply Y: ", "hud_air_y", -900, 900, 1, 0
+}
+
+AddOptionMenu "OptionsMenu"
+{
+    Submenu "Simplest HUD by Forrixxx", "Simplest HUD"
+}
+
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
