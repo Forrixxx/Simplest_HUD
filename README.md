@@ -8,7 +8,7 @@ ATTENTION! Set HUD Scale Factor to 100% to render the HUD at its original scale.
 
 This HUD lets you bring your ideas to life: it works with all games and mods, meaning if they have custom fonts, you can choose them for your on-screen display.
 
-Here is a mod showcase video on my YouTube channel: www.youtube.com/embed/WUAB1bnIQHA
+Here is a mod showcase video on my YouTube channel: https://www.youtube.com/watch?v=WUAB1bnIQHA
 
 03.11.26 Update:
 
