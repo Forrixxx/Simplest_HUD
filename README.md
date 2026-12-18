@@ -11,6 +11,7 @@ This HUD lets you bring your ideas to life: it works with all games and mods, me
 Here is a mod showcase video on my YouTube channel: www.youtube.com/embed/WUAB1bnIQHA
 
 03.11.26 Update:
+
 — You can now customize the font and text color for each individual block: health, armor, ammo, and power-ups.
 — You can now choose to display icons as sprites instead of symbols for health, armor, and ammo.
 — You can now customize icon size and placement.
