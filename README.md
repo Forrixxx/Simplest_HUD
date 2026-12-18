@@ -24,4 +24,4 @@ Here is a mod showcase video on my YouTube channel: www.youtube.com/embed/WUAB1b
 
 Special thanks to Xtyfe — I partially borrowed some logic and code snippets from his mod.
 
-The HUD was tested on UZDoom version 5.0.3, but it should also be supported on GZDoom versions 4.10 and newer. Please note that it uses ZScript.
+The HUD was tested on UZDoom 5.0.3, but it should also be supported on GZDoom 4.10+. Please note that it uses ZScript.
