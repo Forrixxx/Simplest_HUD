@@ -1,3 +1,5 @@
+Simplest HUD – A truly flexible interface for Doom Engine games
+
 While modifying the excellent Minimalist Doom 64 HUD (https://forum.zdoom.org/viewtopic.php?style=19&t=77519), I realized I wanted precise control over the positioning of health, armor, and ammo. Instead of constantly tweaking that mod's code back and forth, I decided to build my own HUD from scratch for myself and, eventually, for you!
 
 Not only did I add menu settings for horizontal and vertical positioning (making this HUD compatible with absolutely any screen resolution), but I also added support for dual-ammo displays (common in reloading mods), swapping ammo positions, and adjusting the distance from the center. Plus, you can tweak the keys, powerups, inventory slot and the entire item list. Also I included font and color customization.
